@@ -1,0 +1,50 @@
+ptz_move:
+  name: PTZ — move camera
+  description: >-
+    Move a PTZ (pan/tilt/zoom) camera in the given direction for a set
+    duration, if the camera on that channel physically supports PTZ. NOTE:
+    the device accepts this command (returns success) even for channels
+    without physical PTZ — a successful service call is NOT proof that the
+    camera actually moved. Check the camera's live view visually to confirm.
+  target:
+    entity:
+      integration: xmeye_nvr
+      domain: camera
+  fields:
+    direction:
+      name: Direction
+      description: Direction to move the camera.
+      required: true
+      example: up
+      selector:
+        select:
+          options:
+            - "up"
+            - "down"
+            - "left"
+            - "right"
+            - "up_left"
+            - "up_right"
+            - "down_left"
+            - "down_right"
+            - "zoom_in"
+            - "zoom_out"
+    speed:
+      name: Speed
+      description: Movement speed (1 = slowest, 8 = fastest).
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 8
+          mode: slider
+    duration:
+      name: Move duration (s)
+      description: How long the camera should move before automatically stopping.
+      default: 0.5
+      selector:
+        number:
+          min: 0.1
+          max: 10
+          step: 0.1
+          unit_of_measurement: s

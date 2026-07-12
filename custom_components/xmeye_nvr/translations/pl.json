@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Podłącz rejestrator XMEye",
+        "description": "Podaj dane dostępowe do rejestratora NVR/DVR (NetSurveillance/DVRIP, port 34567).",
+        "data": {
+          "host": "Adres IP lub nazwa hosta",
+          "port": "Port",
+          "username": "Użytkownik",
+          "password": "Hasło"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nie udało się połączyć z rejestratorem. Sprawdź adres IP i port.",
+      "invalid_auth": "Nieprawidłowy użytkownik lub hasło.",
+      "unknown": "Nieoczekiwany błąd."
+    },
+    "abort": {
+      "already_configured": "Ten rejestrator jest już skonfigurowany."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ustawienia XMEye NVR/DVR",
+        "description": "Wybór strumienia RTSP dla podglądu na żywo i zdjęć. Main = lepsza jakość, ale wymaga kodowania \"H265\" (nie \"H265+\"/\"Smart H265\") na rejestratorze. Sub = niższa jakość, ale działa niezależnie od tego ustawienia.",
+        "data": {
+          "stream_type": "Strumień"
+        }
+      }
+    }
+  },
+  "selector": {
+    "stream_type": {
+      "options": {
+        "main": "Main (główny, wyższa jakość, wymaga kodowania H265)",
+        "sub": "Sub (substream, niższa jakość, zawsze działa)"
+      }
+    }
+  }
+}

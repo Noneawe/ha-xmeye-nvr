@@ -1,0 +1,11 @@
+{
+  "domain": "xmeye_nvr",
+  "name": "XMEye NVR/DVR (DVRIP)",
+  "codeowners": ["@Noneawe"],
+  "config_flow": true,
+  "dependencies": ["ffmpeg"],
+  "documentation": "https://github.com/Noneawe/ha-xmeye-nvr",
+  "issue_tracker": "https://github.com/Noneawe/ha-xmeye-nvr/issues",
+  "iot_class": "local_push",
+  "version": "1.0.0"
+}

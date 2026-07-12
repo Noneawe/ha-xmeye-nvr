@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect XMEye NVR/DVR",
+        "description": "Enter the connection details for your NVR/DVR (NetSurveillance/DVRIP protocol, port 34567).",
+        "data": {
+          "host": "Host or IP address",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to the device. Check the IP address and port.",
+      "invalid_auth": "Invalid username or password.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "XMEye NVR/DVR options",
+        "description": "Choose the RTSP stream used for live view and snapshots. Main = higher quality, but requires \"H265\" encoding (not \"H265+\"/\"Smart H265\") on the device. Sub = lower quality, but works regardless of that setting.",
+        "data": {
+          "stream_type": "Stream"
+        }
+      }
+    }
+  },
+  "selector": {
+    "stream_type": {
+      "options": {
+        "main": "Main (higher quality, requires H265 encoding)",
+        "sub": "Sub (substream, lower quality, always works)"
+      }
+    }
+  }
+}
