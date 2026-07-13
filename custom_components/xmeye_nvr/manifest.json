@@ -5,7 +5,7 @@
   "config_flow": true,
   "dependencies": ["ffmpeg"],
   "documentation": "https://github.com/Noneawe/ha-xmeye-nvr",
-  "issue_tracker": "https://github.com/Noneawe/ha-xmeye-nvr/issues",
   "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Noneawe/ha-xmeye-nvr/issues",
   "version": "1.0.0"
 }
