@@ -24,7 +24,11 @@ family member's place, all in the same Home Assistant instance.
 
 This integration intentionally does **not** include any archive/recording
 download features (browsing or exporting past footage, periodic snapshot
-scripts, etc.) — it focuses on live monitoring and alerting only.
+scripts, etc.) — it focuses on live monitoring and alerting only. For that,
+see the companion CLI tools repo:
+**[xmeye-nvr-tools](https://github.com/Noneawe/xmeye-nvr-tools)** (device
+discovery, live alarm monitoring, periodic/post-alarm snapshot retrieval,
+archive download).
 
 ## Installation
 
