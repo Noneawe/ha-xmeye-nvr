@@ -152,14 +152,34 @@ class XmeyeCamera(CoordinatorEntity[XmeyeCoordinator], Camera):
         self, width: int | None = None, height: int | None = None
     ) -> bytes | None:
         """Zrzut pojedynczej klatki — przez ffmpeg z tego samego RTSP co live view
-        (ten sam wzorzec co wbudowana platforma `generic`), nie osobny protokół."""
+        (ten sam wzorzec co wbudowana platforma `generic`), nie osobny protokół.
+
+        Wymuszamy `-rtsp_transport tcp` — bez tego ffmpeg domyślnie próbuje
+        UDP dla transportu RTP, a na sieciach gdzie zwrotny ruch UDP nie
+        dociera (np. HA łączący się z NVR przez routing/VPN) to psuje
+        snapshot (`500`/`haffmpeg.tools Timeout reading image`), mimo że
+        sam port 554/TCP jest osiągalny i live view (komponent `stream`,
+        który wymusza TCP sam) działa bez problemu — zweryfikowane
+        bezpośrednio: ręczny klient RTSP przez TCP dostał dane z NVR
+        natychmiast, ffmpeg bez tej flagi wisiał pełne 15s i failował.
+
+        UWAGA na miejsce tej flagi: `ha-ffmpeg` (`ImageFrame.get_image` →
+        `HAFFmpeg._generate_ffmpeg_cmd`) dokleja `extra_cmd` PO `-i <url>`,
+        więc `extra_cmd="-rtsp_transport tcp"` (pierwsza, błędna próba tej
+        poprawki) był po prostu ignorowany — to opcja demuxera WEJŚCIA,
+        musi być PRZED `-i`. Zamiast tego przekazujemy cały
+        `"-rtsp_transport tcp -i <url>"` jako `input_source` — `_put_input()`
+        w haffmpeg robi `shlex.split()` i przy >1 tokenie wstawia je do argv
+        1:1 (bez automatycznego dopisywania własnego `-i`), więc nasza flaga
+        poprawnie ląduje przed `-i`."""
         if not self.available:
             return None
         stream_source = await self.stream_source()
         if stream_source is None:
             return None
+        ffmpeg_input = f"-rtsp_transport tcp -i {stream_source}"
         return await ffmpeg.async_get_image(
-            self.hass, stream_source, width=width, height=height
+            self.hass, ffmpeg_input, width=width, height=height
         )
 
     async def async_ptz_move(self, direction: str, speed: int = 5, duration: float = 0.5) -> None:
